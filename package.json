@@ -1,0 +1,92 @@
+{
+  "name": "rocketcrew-vscode",
+  "displayName": "RocketCrew",
+  "description": "Living feature documentation for AI-assisted development",
+  "version": "0.1.0",
+  "publisher": "rocket-tycoon",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rocketcrew",
+          "title": "RocketCrew",
+          "icon": "resources/rocketcrew.svg"
+        }
+      ]
+    },
+    "views": {
+      "rocketcrew": [
+        {
+          "id": "rocketcrew.features",
+          "name": "Features"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rocketcrew.newModule",
+        "title": "New Module",
+        "category": "RocketCrew"
+      },
+      {
+        "command": "rocketcrew.newFeature",
+        "title": "New Feature",
+        "category": "RocketCrew"
+      },
+      {
+        "command": "rocketcrew.startSession",
+        "title": "Start Session",
+        "category": "RocketCrew"
+      },
+      {
+        "command": "rocketcrew.testSpawnAgents",
+        "title": "Test: Spawn Multiple Agent Terminals",
+        "category": "RocketCrew"
+      },
+      {
+        "command": "rocketcrew.refreshTree",
+        "title": "Refresh",
+        "category": "RocketCrew",
+        "icon": "$(refresh)"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "rebuild:vscode": "electron-rebuild -v 39.2.7 -m ."
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/vsce": "^3.7.1",
+    "electron-rebuild": "^3.2.9",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "vitest": "^1.2.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.5.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}
